@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmDirect — Farm to Table Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SPLASH SCREEN
+══════════════════════════════════════════ -->
+<div id="splash-screen">
+  <div class="splash-leaf">🌾</div>
+  <div class="splash-logo">Farm<span>Direct</span></div>
+  <div class="splash-tagline">Farm to Table · Zero Middlemen</div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MAIN APP (hidden until splash done)
+══════════════════════════════════════════ -->
+<div id="main-app" class="hidden">
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#" onclick="showPage('home')">Farm<span>Direct</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+    <li><a href="#" onclick="showPage('marketplace')" id="nav-marketplace">Marketplace</a></li>
+    <li><a href="#" onclick="showPage('farmers')" id="nav-farmers">Farmers</a></li>
+    <li><a href="#" onclick="showPage('dashboard')" id="nav-dashboard">Dashboard</a></li>
+    <li><a href="#" onclick="showPage('ai-market')" id="nav-ai-market">🤖 AI Insights</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="role-toggle">
+      <button class="role-btn active" id="btn-buyer" onclick="setRole('buyer')">I'm a Buyer</button>
+      <button class="role-btn" id="btn-farmer" onclick="setRole('farmer')">I'm a Farmer</button>
+    </div>
+    <button class="btn-primary nav-cta" onclick="showPage('marketplace')">Shop Now</button>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">☰</button>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#" onclick="showPage('home');toggleMobileNav()">Home</a>
+  <a href="#" onclick="showPage('marketplace');toggleMobileNav()">Marketplace</a>
+  <a href="#" onclick="showPage('farmers');toggleMobileNav()">Farmers</a>
+  <a href="#" onclick="showPage('dashboard');toggleMobileNav()">Dashboard</a>
+  <a href="#" onclick="showPage('ai-market');toggleMobileNav()">🤖 AI Market Insights</a>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════ -->
+<div id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="grain"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">🌱 Zero Middlemen. 100% Fresh.</div>
+        <h1>Fresh From the<em>Farm to Your</em>Table</h1>
+        <p class="hero-sub">Connect directly with local farmers. Buy vegetables, fruits & plants at fair prices — straight from the source.</p>
+        <div class="hero-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="heroSearch" placeholder="Search tomatoes, mangoes, tulsi plants…" />
+          <button class="btn-primary" onclick="searchFromHero()">Search</button>
+        </div>
+        <div class="hero-tags">
+          <span onclick="filterCategory('vegetables')">🥦 Vegetables</span>
+          <span onclick="filterCategory('fruits')">🍋 Fruits</span>
+          <span onclick="filterCategory('plants')">🌿 Plants</span>
+          <span onclick="filterCategory('grains')">🌾 Grains</span>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-val">1,200+</span><span class="stat-label">Farmers</span></div>
+          <div class="stat"><span class="stat-val">48K+</span><span class="stat-label">Products</span></div>
+          <div class="stat"><span class="stat-val">3.2L+</span><span class="stat-label">Happy Buyers</span></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-cards">
+          <div class="hcard hcard1"><span class="hcard-emoji">🍅</span><div><div class="hcard-name">Organic Tomatoes</div><div class="hcard-farm">Ravi's Farm, Nashik</div></div><div class="hcard-price">₹40<small>/kg</small></div></div>
+          <div class="hcard hcard2"><span class="hcard-emoji">🥭</span><div><div class="hcard-name">Alphonso Mangoes</div><div class="hcard-farm">Sundar Farm, Ratnagiri</div></div><div class="hcard-price">₹320<small>/dz</small></div></div>
+          <div class="hcard hcard3"><span class="hcard-emoji">🌿</span><div><div class="hcard-name">Tulsi Plant</div><div class="hcard-farm">GreenLeaf Nursery</div></div><div class="hcard-price">₹85<small>/pot</small></div></div>
+          <div class="live-badge">🟢 Live Listings</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO BUY -->
+  <section class="section how-section">
+    <div class="section-header fade-in">
+      <div><div class="section-tag">Simple Process</div><h2>How to Buy on FarmDirect</h2></div>
+    </div>
+    <div class="steps-grid fade-in">
+      <div class="step-card"><div class="step-num">01</div><div class="step-icon">🔍</div><h3>Browse & Discover</h3><p>Search by category, location, or farm name. Filter by organic, price, and freshness.</p></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-icon">🛒</div><h3>Add to Cart</h3><p>Pick your fresh produce and add it to your cart. Adjust quantities anytime.</p></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-icon">💳</div><h3>Pay Securely</h3><p>Choose Google Pay or Cash on Delivery. Your data is always safe with us.</p></div>
+      <div class="step-card"><div class="step-num">04</div><div class="step-icon">🚚</div><h3>Fresh Delivery</h3><p>Produce ships directly from the farm. Tracked and delivered fresh to your door.</p></div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header fade-in">
+      <div><div class="section-tag">Today's Picks</div><h2>Fresh Arrivals</h2></div>
+      <a class="view-all" href="#" onclick="showPage('marketplace')">Browse All →</a>
+    </div>
+    <div class="cat-tabs fade-in" id="homeCatTabs">
+      <button class="cat-tab active" onclick="setHomeCat('all',this)">All</button>
+      <button class="cat-tab" onclick="setHomeCat('vegetables',this)">🥦 Vegetables</button>
+      <button class="cat-tab" onclick="setHomeCat('fruits',this)">🍋 Fruits</button>
+      <button class="cat-tab" onclick="setHomeCat('plants',this)">🌿 Plants</button>
+    </div>
+    <div class="products-grid fade-in" id="homeProductGrid"></div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section class="section about-section">
+    <div class="section-header fade-in">
+      <div><div class="section-tag">Our Story</div><h2>About FarmDirect</h2></div>
+    </div>
+    <div class="about-grid fade-in">
+      <div class="about-left">
+        <div class="about-img">
+          <span>🌾</span>
+          <p>Rooted in India's Farms</p>
+        </div>
+      </div>
+      <div class="about-right">
+        <p><strong style="color:var(--green-deep)">We are FarmDirect</strong> — a homegrown marketplace built to bridge the gap between India's hardworking farmers and the millions of families who deserve fresh, honest produce on their tables every day.</p>
+        <p>We sell everything the land gives us — crisp vegetables, sun-ripened fruits, aromatic herbs, hearty grains, and lush plants — sourced directly from over 1,200 verified farmers across India. No cold storage delays. No supermarket markups. Just farm-fresh goodness, straight to you.</p>
+        <p><strong style="color:var(--dark)">Our mission is simple:</strong> make fair trade the norm. When you buy from FarmDirect, farmers earn what they deserve, and you get produce that's as fresh as it gets.</p>
+        <div class="about-values">
+          <div class="about-val"><h4>🌱 100% Transparent</h4><p>Every product shows the exact farm, farmer, and location it comes from.</p></div>
+          <div class="about-val"><h4>🤝 Zero Commission</h4><p>Farmers keep what they earn. We believe in fair pay for honest work.</p></div>
+          <div class="about-val"><h4>⭐ Quality First</h4><p>All listings are verified. Buyers rate every purchase to keep standards high.</p></div>
+          <div class="about-val"><h4>💚 Community Driven</h4><p>We reinvest in farmer education, tools, and sustainable agriculture.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FARMER CTA BANNER -->
+  <section class="farmer-cta-banner fade-in">
+    <div class="farmer-cta-inner">
+      <div>
+        <div class="section-tag" style="color:var(--gold-light)">Are You a Farmer?</div>
+        <h2 style="color:#fff">Sell Directly. Earn More.</h2>
+        <p style="color:rgba(255,255,255,.7);margin-top:12px;max-width:480px;line-height:1.7">No middlemen, no commission. List your produce and connect with thousands of buyers across India.</p>
+      </div>
+      <button class="btn-gold" onclick="setRole('farmer');showPage('dashboard')">Start Selling →</button>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+
+<!-- ══════════════════════════════════════════
+     PAGE: MARKETPLACE
+══════════════════════════════════════════ -->
+<div id="page-marketplace" class="hidden">
+  <div class="section" style="padding-top:100px">
+    <div class="section-header fade-in">
+      <div><div class="section-tag">Marketplace</div><h2>Buy Direct from Farmers</h2></div>
+    </div>
+    <div class="market-toolbar fade-in">
+      <div class="market-search">
+        <span>🔍</span>
+        <input type="text" id="marketSearch" placeholder="Search products, farms, locations…" oninput="renderMarket()"/>
+      </div>
+      <div class="filter-chips" id="filterChips">
+        <button class="fchip active" onclick="setMarketCat('all',this)">All</button>
+        <button class="fchip" onclick="setMarketCat('vegetables',this)">🥦 Vegetables</button>
+        <button class="fchip" onclick="setMarketCat('fruits',this)">🍋 Fruits</button>
+        <button class="fchip" onclick="setMarketCat('plants',this)">🌿 Plants</button>
+        <button class="fchip" onclick="setMarketCat('grains',this)">🌾 Grains</button>
+        <button class="fchip" onclick="setMarketCat('herbs',this)">🌱 Herbs</button>
+      </div>
+      <select class="sort-select" onchange="renderMarket()">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="fresh">Freshest First</option>
+      </select>
+    </div>
+    <div class="products-grid fade-in" id="marketProductGrid"></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE: FARMERS
+══════════════════════════════════════════ -->
+<div id="page-farmers" class="hidden">
+  <div class="section" style="padding-top:100px">
+    <div class="section-header fade-in">
+      <div><div class="section-tag">Our Farmers</div><h2>Meet the Growers</h2></div>
+    </div>
+    <div class="farmers-grid fade-in" id="farmersGrid"></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE: DASHBOARD
+══════════════════════════════════════════ -->
+<div id="page-dashboard" class="hidden">
+  <div class="section" style="padding-top:100px">
+    <div class="dash-greeting fade-in">
+      <div>
+        <div class="section-tag" id="dashRoleTag">Farmer Dashboard</div>
+        <h2>Hello, <span id="dashName">Farmer</span> 👋</h2>
+        <p style="color:var(--text-muted);margin-top:6px">Sunday, 01 Dec 2024</p>
+      </div>
+      <div class="dash-actions">
+        <button class="btn-primary" id="dashMainAction" onclick="openListModal()">+ List New Product</button>
+      </div>
+    </div>
+    <div class="dashboard-grid fade-in">
+      <div class="weather-card">
+        <div class="weather-location">📍 Chianti Hills · Live Weather</div>
+        <div class="weather-main"><div><div class="weather-temp">+16<sup>°C</sup></div><div style="color:rgba(255,255,255,.6);font-size:.85rem;margin-top:8px">Partly Cloudy</div></div><div class="weather-icon">⛅</div></div>
+        <div class="weather-grid">
+          <div class="weather-stat"><div class="weather-stat-icon">🌡️</div><div class="weather-stat-val">+22°C</div><div class="weather-stat-label">Soil Temp</div></div>
+          <div class="weather-stat"><div class="weather-stat-icon">💧</div><div class="weather-stat-val">59%</div><div class="weather-stat-label">Humidity</div></div>
+          <div class="weather-stat"><div class="weather-stat-icon">💨</div><div class="weather-stat-val">6 m/s</div><div class="weather-stat-label">Wind</div></div>
+          <div class="weather-stat"><div class="weather-stat-icon">🌧️</div><div class="weather-stat-val">0 mm</div><div class="weather-stat-label">Rain</div></div>
+        </div>
+        <div class="sun-bar"><span>🌅 5:25 am</span><div class="sun-track"><div class="sun-progress"></div><div class="sun-dot"></div></div><span>🌇 8:04 pm</span></div>
+      </div>
+      <div class="info-stack">
+        <div class="dash-kpi-row">
+          <div class="kpi-card"><div class="kpi-icon">📦</div><div class="kpi-val">24</div><div class="kpi-label">Active Listings</div></div>
+          <div class="kpi-card"><div class="kpi-icon">🛒</div><div class="kpi-val">8</div><div class="kpi-label">Orders Today</div></div>
+        </div>
+        <div class="dash-kpi-row">
+          <div class="kpi-card"><div class="kpi-icon">💰</div><div class="kpi-val">₹4,820</div><div class="kpi-label">This Week</div></div>
+          <div class="kpi-card"><div class="kpi-icon">⭐</div><div class="kpi-val">4.8</div><div class="kpi-label">Rating</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="section-header fade-in" style="margin-top:48px">
+      <div><div class="section-tag">My Produce</div><h2>My Listings</h2></div>
+      <button class="btn-primary" onclick="openListModal()">+ Add New</button>
+    </div>
+    <div class="products-grid fade-in" id="dashListings"></div>
+    <div class="section-header fade-in" style="margin-top:48px">
+      <div><div class="section-tag">Transactions</div><h2>Recent Orders</h2></div>
+    </div>
+    <div class="orders-table fade-in">
+      <table>
+        <thead><tr><th>Buyer</th><th>Product</th><th>Qty</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE: AI MARKET INTELLIGENCE
+══════════════════════════════════════════ -->
+<div id="page-ai-market" class="hidden">
+  <div class="section" style="padding-top:100px">
+
+    <!-- AI Hero Banner -->
+    <div class="ai-hero-banner fade-in">
+      <div class="ai-hero-inner">
+        <div class="ai-hero-left">
+          <div class="ai-pulse-badge"><div class="ai-pulse-dot"></div> Live AI Intelligence · Updated Now</div>
+          <h2>Market Intelligence <br>for Smart Farmers</h2>
+          <p>Real-time demand signals powered by festival calendars, regional weather, and market data. Know what to grow, when to sell, and at what price — before your competitors.</p>
+        </div>
+        <div class="ai-hero-right">
+          <div class="ai-stat-pill"><div class="val" id="ai-stat-festivals">12</div><div class="lbl">Upcoming Events</div></div>
+          <div class="ai-stat-pill"><div class="val" id="ai-stat-trending">8</div><div class="lbl">Hot Crops</div></div>
+          <div class="ai-stat-pill"><div class="val" id="ai-stat-alerts">3</div><div class="lbl">Price Alerts</div></div>
+          <div class="ai-stat-pill"><div class="val">🟢</div><div class="lbl">Market Open</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Festival Demand Ticker -->
+    <div class="festival-ticker-wrap fade-in">
+      <div class="festival-ticker-header">
+        <h3>🎪 Festival & Event Demand Pulse</h3>
+        <span class="ticker-live">LIVE</span>
+      </div>
+      <div class="ticker-scroll">
+        <div class="ticker-track" id="tickerTrack">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Main AI Dashboard Grid -->
+    <div class="ai-dashboard-grid fade-in">
+
+      <!-- Left: Market Trend Bars -->
+      <div class="ai-panel">
+        <div class="ai-panel-header">
+          <h3>📊 Demand Forecast — Next 30 Days</h3>
+          <span style="font-size:.75rem;color:var(--text-muted);font-weight:600">AI Predicted</span>
+        </div>
+        <div class="ai-panel-body" id="trendBarsContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Right: Upcoming Festivals -->
+      <div class="ai-panel">
+        <div class="ai-panel-header">
+          <h3>🗓️ Upcoming Events</h3>
+          <span style="font-size:.75rem;color:var(--text-muted);font-weight:600">Demand Impact</span>
+        </div>
+        <div class="ai-panel-body">
+          <div class="event-list" id="eventListContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secondary Grid -->
+    <div class="ai-secondary-grid fade-in">
+
+      <!-- AI Recommendations -->
+      <div class="ai-panel">
+        <div class="ai-panel-header">
+          <h3>🌱 Grow Recommendations</h3>
+          <span style="font-size:.75rem;color:var(--text-muted);font-weight:600">This Season</span>
+        </div>
+        <div class="ai-panel-body">
+          <div class="rec-cards" id="recCardsContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Regional Price Table -->
+      <div class="ai-panel">
+        <div class="ai-panel-header">
+          <h3>📍 Regional Price Comparison</h3>
+          <span style="font-size:.75rem;color:var(--text-muted);font-weight:600">Live APMC Data</span>
+        </div>
+        <div class="ai-panel-body" style="overflow-x:auto">
+          <table class="region-table" id="regionalPriceTable">
+            <thead><tr><th>Crop</th><th>Nashik</th><th>Pune</th><th>Delhi</th><th>Chennai</th></tr></thead>
+            <tbody id="regionalPriceBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Chat Interface -->
+    <div class="ai-chat-section fade-in">
+      <div class="ai-chat-panel">
+        <div class="ai-chat-header">
+          <div class="ai-avatar">🤖</div>
+          <div class="ai-chat-header-info">
+            <h3>FarmDirect AI Advisor</h3>
+            <p>Ask me anything about market trends, crop pricing, or festival demand</p>
+          </div>
+        </div>
+        <div class="ai-quick-prompts" id="quickPrompts">
+          <span class="qchip" onclick="sendQuickPrompt(this)">📈 What should I grow for Diwali?</span>
+          <span class="qchip" onclick="sendQuickPrompt(this)">🥭 Best time to sell mangoes?</span>
+          <span class="qchip" onclick="sendQuickPrompt(this)">🌾 Wheat price forecast this month</span>
+          <span class="qchip" onclick="sendQuickPrompt(this)">🌸 Wedding season crop demand</span>
+          <span class="qchip" onclick="sendQuickPrompt(this)">💰 Highest profit crops right now</span>
+        </div>
+        <div class="ai-chat-messages" id="aiChatMessages">
+          <!-- Initial AI message -->
+          <div class="chat-msg ai">
+            <div class="chat-avatar-sm">🤖</div>
+            <div class="chat-bubble">
+              🌾 Namaste! I'm your FarmDirect AI Market Advisor. I have real-time data on festival demands, APMC prices, and seasonal trends across India.<br><br>
+              Right now I'm tracking <strong>12 upcoming festivals</strong> that will impact crop demand. Ask me anything — what to grow, when to sell, or where to get the best price!
+            </div>
+          </div>
+        </div>
+        <div class="ai-chat-footer">
+          <input type="text" id="aiChatInput" placeholder="Ask about crop prices, festival demand, best time to sell…" onkeydown="if(event.key==='Enter') sendAIMessage()"/>
+          <button class="ai-send-btn" id="aiSendBtn" onclick="sendAIMessage()">➤</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: CART
+══════════════════════════════════════════ -->
+<div id="page-cart" class="hidden">
+  <div class="cart-page-wrap">
+    <div class="cart-page-items">
+      <div class="cart-page-header">
+        <h2>🛒 Your Cart</h2>
+        <span id="cart-item-count-label" style="color:var(--text-muted);font-size:.88rem"></span>
+      </div>
+      <div id="cartPageItems"></div>
+    </div>
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div id="cartSummaryRows"></div>
+      <hr style="border:none;border-top:2px solid #eef2e8;margin:14px 0">
+      <div class="summary-row total">
+        <span>Total</span>
+        <span id="cartSummaryTotal">₹0</span>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:20px;padding:16px" onclick="proceedToPayment()">Proceed to Payment →</button>
+      <button class="btn-green" style="width:100%;margin-top:10px;padding:14px" onclick="showPage('marketplace')">← Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE: PAYMENT
+══════════════════════════════════════════ -->
+<div id="page-payment" class="hidden">
+  <div class="payment-wrap">
+    <div class="payment-methods">
+      <div class="payment-methods-header">
+        <h2>💳 Payment</h2>
+        <p>Choose your preferred payment method</p>
+      </div>
+
+      <!-- GPay -->
+      <div class="payment-option selected" id="opt-gpay" onclick="selectPayment('gpay')">
+        <input type="radio" name="payment" value="gpay" checked>
+        <div class="payment-option-icon">G</div>
+        <div class="payment-option-info">
+          <h4>Google Pay (GPay)</h4>
+          <p>Fast, secure UPI payment. Instant confirmation.</p>
+        </div>
+      </div>
+      <div class="payment-form-section" id="gpay-section">
+        <h4>UPI / Google Pay</h4>
+        <p style="font-size:.84rem;color:var(--text-muted);margin-bottom:14px">Scan the QR or enter your UPI ID to pay.</p>
+        <div style="text-align:center;background:var(--cream);border-radius:var(--radius-sm);padding:24px;margin-bottom:14px">
+          <div style="font-size:4rem;margin-bottom:8px">📱</div>
+          <p style="font-size:.8rem;color:var(--text-muted);margin-bottom:10px">farmdirect@upi</p>
+          <div style="font-size:.75rem;color:var(--green-mid);font-weight:700">Scan with any UPI App</div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label>Or Enter UPI ID</label>
+          <input type="text" id="upi-id" placeholder="yourname@bank">
+        </div>
+        <button class="gpay-btn" onclick="confirmOrder()">
+          <span style="font-size:1.4rem">G</span> Pay ₹<span id="gpay-amount">0</span>
+        </button>
+      </div>
+
+      <!-- COD -->
+      <div class="payment-option" id="opt-cod" onclick="selectPayment('cod')">
+        <input type="radio" name="payment" value="cod">
+        <div class="payment-option-icon">💵</div>
+        <div class="payment-option-info">
+          <h4>Cash on Delivery (COD)</h4>
+          <p>Pay when your order arrives. Available on orders under ₹5,000.</p>
+        </div>
+      </div>
+      <div class="payment-form-section hidden" id="cod-section">
+        <h4>Cash on Delivery</h4>
+        <p style="font-size:.84rem;color:var(--text-muted);margin-bottom:14px">Keep exact change ready. Our delivery partner will collect payment on arrival.</p>
+        <div style="background:rgba(200,146,42,.08);border:1px solid rgba(200,146,42,.2);border-radius:var(--radius-sm);padding:14px 18px;">
+          <p style="font-size:.84rem;color:var(--gold);font-weight:600">⚠️ COD charges of ₹25 may apply for orders under ₹500.</p>
+        </div>
+        <button class="btn-primary" style="margin-top:20px;width:100%;padding:16px" onclick="confirmOrder()">Confirm Order →</button>
+      </div>
+    </div>
+
+    <!-- Order Summary Sidebar -->
+    <div class="order-summary-card">
+      <h3>Order Summary</h3>
+      <div id="paymentOrderItems"></div>
+      <hr class="order-divider">
+      <div class="summary-row">
+        <span>Subtotal</span><span id="pay-subtotal">₹0</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery</span><span style="color:var(--green-mid);font-weight:700">Free</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span><span id="pay-total">₹0</span>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:20px;padding:16px" onclick="confirmOrder()">Confirm Order ✓</button>
+      <button onclick="showPage('cart')" style="width:100%;margin-top:10px;background:none;border:none;color:var(--text-muted);cursor:pointer;font-family:'Nunito',sans-serif;font-size:.88rem;padding:8px">← Back to Cart</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE: ORDER SUCCESS
+══════════════════════════════════════════ -->
+<div id="page-success" class="hidden">
+  <div class="success-wrap">
+    <div class="success-icon">🎉</div>
+    <h2>Order Placed!</h2>
+    <p>Thank you for shopping with FarmDirect! Your fresh produce is on its way straight from the farm. Our farmer partner will reach out to confirm your delivery window.</p>
+    <div class="success-order-id" id="successOrderId">Order #FD-000000</div>
+    <div class="success-actions">
+      <button class="btn-primary" onclick="showPage('home')">Back to Home</button>
+      <button class="btn-green" onclick="showPage('marketplace')">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay hidden" id="productModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+    <div id="productModalContent"></div>
+  </div>
+</div>
+
+<!-- LIST PRODUCT MODAL -->
+<div class="modal-overlay hidden" id="listModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('listModal')">✕</button>
+    <h3 style="font-family:'Fraunces',serif;font-size:1.6rem;margin-bottom:20px">List Your Product</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Product Name</label><input type="text" id="fp-name" placeholder="e.g. Organic Tomatoes"/></div>
+      <div class="form-group"><label>Category</label><select id="fp-cat"><option value="vegetables">🥦 Vegetables</option><option value="fruits">🍋 Fruits</option><option value="plants">🌿 Plants</option><option value="grains">🌾 Grains</option><option value="herbs">🌱 Herbs</option></select></div>
+      <div class="form-group"><label>Price (₹)</label><input type="number" id="fp-price" placeholder="e.g. 40"/></div>
+      <div class="form-group"><label>Unit</label><select id="fp-unit"><option>/kg</option><option>/dozen</option><option>/piece</option><option>/pot</option><option>/bundle</option></select></div>
+      <div class="form-group"><label>Available Stock</label><input type="text" id="fp-stock" placeholder="e.g. 200 kg"/></div>
+      <div class="form-group"><label>Location</label><input type="text" id="fp-loc" placeholder="e.g. Nashik, Maharashtra"/></div>
+      <div class="form-group full"><label>Description</label><textarea id="fp-desc" placeholder="Describe your produce — organic, freshly harvested, etc."></textarea></div>
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:8px" onclick="submitListing()">List Product →</button>
+  </div>
+</div>
+
+<!-- CART FAB -->
+<button class="cart-fab" id="cartFab" onclick="showPage('cart')">🛒 <span class="cart-fab-count" id="cartCount">0</span></button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Farm<span>Direct</span><p>Connecting farmers & buyers across India.</p></div>
+    <div class="footer-links"><h4>Buyers</h4><a onclick="showPage('marketplace')">Browse Products</a><a onclick="showPage('home')">How to Buy</a><a onclick="showPage('cart')">My Cart</a></div>
+    <div class="footer-links"><h4>Farmers</h4><a onclick="setRole('farmer');showPage('dashboard')">Sell on FarmDirect</a><a href="#">Pricing</a><a href="#">Farmer Support</a></div>
+    <div class="footer-links"><h4>Company</h4><a onclick="scrollToAbout()">About Us</a><a href="#">Blog</a><a href="#">Contact</a></div>
+  </div>
+  <div class="footer-bottom">© 2024 FarmDirect. Built for India's farmers.</div>
+</footer>
+
+</div><!-- /main-app -->
+
+<script src="app.js"></script>
+</body>
+</html>
